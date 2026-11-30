@@ -1,0 +1,19 @@
+# Fazenda inteira em xadrez: milho e trigo alternados
+var i = 0;
+var j = 0;
+
+enquanto (i < 5) {
+    j = 0;
+    enquanto (j < 5) {
+        se ((i + j) - (i + j) / 2 * 2 == 0) {
+            plante(milho);
+        } senao {
+            plante(trigo);
+        }
+        mova(leste);
+        j = j + 1;
+    }
+    mova(sul);
+    i = i + 1;
+}
+relate("Fazenda plantada!");

@@ -1,0 +1,6 @@
+# Passa em todas as análises, mas nunca termina!
+var x = 1;
+enquanto (x > 0) {
+    mova(leste);
+    x = x + 1;
+}

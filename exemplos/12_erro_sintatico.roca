@@ -1,0 +1,2 @@
+var passo = 0
+mova(leste);

@@ -1,0 +1,4 @@
+se (vazio()) {
+    var y = 2;
+}
+relate(y);

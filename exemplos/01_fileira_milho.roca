@@ -1,0 +1,23 @@
+# Planta uma fileira de milho, espera crescer e colhe
+var passo = 0;
+var colhidos = 0;
+
+enquanto (passo < 5) {
+    plante(milho);
+    mova(leste);
+    passo = passo + 1;
+}
+
+espere(3);
+
+passo = 0;
+enquanto (passo < 5) {
+    se (pronto()) {
+        colha();
+        colhidos = colhidos + 1;
+    }
+    mova(leste);
+    passo = passo + 1;
+}
+
+relate(colhidos);
