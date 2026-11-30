@@ -1,0 +1,43 @@
+# Uma fileira de cada planta: milho, abobora e trigo
+var linha = 0;
+var coluna = 0;
+var planta = milho;
+
+enquanto (linha < 3) {
+    se (linha == 0) { planta = milho; }
+    se (linha == 1) { planta = abobora; }
+    se (linha == 2) { planta = trigo; }
+
+    coluna = 0;
+    enquanto (coluna < 5) {
+        plante(planta);
+        mova(leste);
+        coluna = coluna + 1;
+    }
+    mova(sul);
+    linha = linha + 1;
+}
+
+# volta para a primeira linha e colhe tudo
+mova(norte);
+mova(norte);
+mova(norte);
+var colhidos = 0;
+linha = 0;
+enquanto (linha < 3) {
+    coluna = 0;
+    enquanto (coluna < 5) {
+        enquanto (nao pronto()) {
+            espere(1);
+        }
+        colha();
+        colhidos = colhidos + 1;
+        mova(leste);
+        coluna = coluna + 1;
+    }
+    mova(sul);
+    linha = linha + 1;
+}
+
+relate("Total colhido:");
+relate(colhidos);

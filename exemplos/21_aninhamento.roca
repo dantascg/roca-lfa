@@ -1,0 +1,17 @@
+var a = 0;
+enquanto (a < 2) {
+    var b = 0;
+    enquanto (b < 2) {
+        se (vazio() e ((a + b) * 2 >= 0)) {
+            se (nao pronto()) {
+                plante(abobora);
+            }
+        } senao {
+            colha();
+        }
+        mova(leste);
+        b = b + 1;
+    }
+    mova(sul);
+    a = a + 1;
+}

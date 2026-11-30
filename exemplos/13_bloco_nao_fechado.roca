@@ -1,0 +1,4 @@
+var passo = 0;
+enquanto (passo < 5) {
+    mova(leste);
+    passo = passo + 1;
