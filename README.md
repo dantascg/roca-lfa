@@ -4,7 +4,7 @@ Roça é uma linguagem em português para programar um drone que planta e colhe 
 
 ## Equipe
 
-Leonardo Dantas, João Victor e Alex Vinícius.
+Leonardo Dantas Andrade de Alencar, João Victor Amorim e Alex Vinicius Silva Barbosa - UNINASSAU Maceió.
 
 ## Exemplo
 

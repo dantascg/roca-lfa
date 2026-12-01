@@ -19,7 +19,7 @@ from erros import ErroRoca
 
 class AnalisadorSemantico:
     def __init__(self):
-        # Cada bloco abre um escopo novo.
+        # cada bloco abre um escopo novo.
         self.escopos = [{}]
         self.erros = []
         self.tabela = []    # registro das variáveis
@@ -91,14 +91,14 @@ class AnalisadorSemantico:
         """Confere o tipo do argumento."""
         arg = no.filhos[0]
         if arg.tipo == "id" and self.procura(arg.valor) is None:
-            # Identificador não declarado usado como argumento.
+            # identificador não declarado usado como argumento.
             self.erro(f"'{arg.valor}' não é válido em '{no.tipo}': esperado {descricao}", arg.token)
             return
         tipo = self.tipo_de(arg)
         if tipo not in (tipo_esperado, "erro"):
             self.erro(f"'{no.tipo}' espera {descricao}, mas recebeu {tipo}", no.token)
 
-    # Expressões: calcula o tipo.
+    # expressões: calcula o tipo.
     def tipo_de(self, no):
         t = no.tipo
         if t == "numero":
@@ -126,7 +126,7 @@ class AnalisadorSemantico:
                 return "erro"
             return esperado
 
-        # Operador binário.
+        # operador binário.
         a = self.tipo_de(no.filhos[0])
         b = self.tipo_de(no.filhos[1])
         if "erro" in (a, b):

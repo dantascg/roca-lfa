@@ -37,7 +37,7 @@ def validar_delimitadores(tokens, mostrar_passos=False):
                 pilha.pop()
                 passos.append(f"POP  '{tok.lexema}' (linha {tok.linha})  pilha = {[t.lexema for t in pilha]}")
 
-    # O que sobrou na pilha não foi fechado.
+    # o que sobrou na pilha não foi fechado.
     for tok in pilha:
         erros.append(ErroRoca("PILHA", f"'{tok.lexema}' aberto e nunca fechado", tok.linha, tok.coluna))
 

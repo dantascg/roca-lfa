@@ -1,4 +1,4 @@
-# Planta uma fileira de milho, espera crescer e colhe
+# planta uma fileira de milho, espera crescer e colhe
 var passo = 0;
 var colhidos = 0;
 

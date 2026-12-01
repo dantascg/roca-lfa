@@ -1,4 +1,4 @@
-# Uma fileira de cada planta: milho, abobora e trigo
+# uma fileira de cada planta: milho, abobora e trigo
 var linha = 0;
 var coluna = 0;
 var planta = milho;

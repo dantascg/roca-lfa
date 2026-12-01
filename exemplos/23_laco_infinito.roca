@@ -1,4 +1,4 @@
-# Passa em todas as análises, mas nunca termina!
+# passa em todas as análises, mas nunca termina
 var x = 1;
 enquanto (x > 0) {
     mova(leste);

@@ -74,13 +74,13 @@ class AnalisadorSintatico:
         self.pos += 1
         return tok
 
-    # Programa → ListaCmd
+    # programa → ListaCmd
     def programa(self):
         comandos = self.lista_comandos()
         self.consome("FIM", "fim do arquivo")
         return No("programa", filhos=comandos)
 
-    # ListaCmd → Cmd ListaCmd | ε
+    # listaCmd → Cmd ListaCmd | ε
     def lista_comandos(self):
         comandos = []
         while self.atual.tipo not in ("FIM", "FECHA_CHAVE"):
@@ -140,14 +140,14 @@ class AnalisadorSintatico:
 
         raise ErroRoca("SINTÁTICO", f"comando inválido começando com {self.descreve(tok)}", tok.linha, tok.coluna)
 
-    # Bloco → { ListaCmd }
+    # bloco → { ListaCmd }
     def bloco(self):
         abre = self.consome("ABRE_CHAVE", "'{'")
         comandos = self.lista_comandos()
         self.consome("FECHA_CHAVE", "'}'")
         return No("bloco", filhos=comandos, token=abre)
 
-    # Cada função representa um nível de precedência.
+    # cada função representa um nível de precedência.
 
     def expressao(self):                       # ou
         esq = self.expressao_e()

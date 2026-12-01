@@ -43,7 +43,7 @@ class App:
         principal = ttk.Frame(janela, padding=10)
         principal.pack(fill="both", expand=True)
 
-# Lado esquerdo: código.
+# lado esquerdo: código.
         esquerda = ttk.Frame(principal)
         esquerda.pack(side="left", fill="both", expand=True)
 
@@ -65,7 +65,7 @@ class App:
         ttk.Button(botoes, text="▶ Executar", command=self.executar).pack(side="left")
         ttk.Button(botoes, text="■ Parar", command=self.parar).pack(side="left", padx=6)
 
-        # Lado direito: fazenda.
+        # lado direito: fazenda.
         direita = ttk.Frame(principal, padding=(14, 0, 0, 0))
         direita.pack(side="left", fill="y")
 
@@ -79,7 +79,7 @@ class App:
         self.info = ttk.Label(direita, text="", justify="left", font=("Segoe UI", 11))
         self.info.pack(anchor="w", pady=8)
 
-        # Mensagens.
+        # mensagens.
         self.mensagem = tk.Label(janela, text="", anchor="w", justify="left", font=("Segoe UI", 11), padx=10, pady=6)
         self.mensagem.pack(fill="x")
 
@@ -87,7 +87,7 @@ class App:
             self.carregar(arquivo_inicial)
         self.desenhar(None)
 
-    # Arquivos.
+    # arquivos.
     def carregar(self, caminho):
         self.parar()
         with open(caminho, encoding="utf-8") as f:
@@ -101,7 +101,7 @@ class App:
     def mostrar(self, msg, cor):
         self.mensagem.config(text=msg, fg=cor)
 
-    # Desenho.
+    # desenho.
     def desenhar(self, foto):
         c = self.canvas
         c.delete("all")
@@ -140,7 +140,7 @@ class App:
             for k in (-14, 0, 14):
                 c.create_rectangle(x + meio + k - 4, y + 14, x + meio + k + 4, y + CELULA - 14, fill=cor, outline="#a8873c")
 
-    # Execução.
+    # execução.
     def executar(self):
         self.parar()
         self.texto.tag_remove("erro", "1.0", "end")

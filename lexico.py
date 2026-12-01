@@ -15,7 +15,7 @@ Expressões regulares dos tokens:
 """
 from erros import ErroRoca
 
-# Palavras reservadas recebem tipos próprios.
+# palavras reservadas recebem tipos próprios.
 PALAVRAS_RESERVADAS = {
     # comandos
     "var": "VAR", "se": "SE", "senao": "SENAO", "enquanto": "ENQUANTO",
@@ -31,7 +31,7 @@ PALAVRAS_RESERVADAS = {
 DIRECOES = {"norte", "sul", "leste", "oeste"}
 PLANTAS = {"milho", "abobora", "trigo"}
 
-# Primeiro testa operadores de 2 caracteres, pela regra do maior casamento.
+# primeiro testa operadores de 2 caracteres, pela regra do maior casamento.
 OPERADORES_DUPLOS = {"==": "IGUAL", "!=": "DIFERENTE", "<=": "MENOR_IGUAL", ">=": "MAIOR_IGUAL"}
 OPERADORES_SIMPLES = {
     "+": "MAIS", "-": "MENOS", "*": "VEZES", "/": "DIVIDE",
@@ -70,7 +70,7 @@ class Token:
 
 
 def eh_letra(c):
-    # Aceita letras ASCII e sublinhado.
+    # aceita letras ASCII e sublinhado.
     return c.isascii() and (c.isalpha() or c == "_")
 
 
@@ -99,16 +99,16 @@ def analisar_lexico(fonte):
         c = fonte[i]
         lin_ini, col_ini = linha, coluna
 
-        # Espaços em branco são descartados.
+        # espaços em branco são descartados.
         if c in " \t\r\n":
             avanca()
 
-        # Comentários vão até o fim da linha.
+        # comentários vão até o fim da linha.
         elif c == "#":
             while i < len(fonte) and fonte[i] != "\n":
                 avanca()
 
-        # AFD: q0 --letra--> q1; q1 --letra/dígito--> q1.
+        # afd: q0 --letra--> q1; q1 --letra/dígito--> q1.
         elif eh_letra(c):
             inicio = i
             while i < len(fonte) and (eh_letra(fonte[i]) or eh_digito(fonte[i])):
@@ -124,12 +124,12 @@ def analisar_lexico(fonte):
                 tipo = "ID"
             tokens.append(Token(tipo, palavra, lin_ini, col_ini))
 
-        # Número: um ou mais dígitos.
+        # número: um ou mais dígitos.
         elif eh_digito(c):
             inicio = i
             while i < len(fonte) and eh_digito(fonte[i]):
                 avanca()
-            # Número seguido de letra é inválido.
+            # número seguido de letra é inválido.
             if i < len(fonte) and eh_letra(fonte[i]):
                 while i < len(fonte) and (eh_letra(fonte[i]) or eh_digito(fonte[i])):
                     avanca()
@@ -137,7 +137,7 @@ def analisar_lexico(fonte):
             else:
                 tokens.append(Token("NUMERO", fonte[inicio:i], lin_ini, col_ini))
 
-        # Texto entre aspas.
+        # texto entre aspas.
         elif c == '"':
             inicio = i
             avanca()
@@ -149,24 +149,24 @@ def analisar_lexico(fonte):
             else:
                 erros.append(ErroRoca("LÉXICO", "texto sem aspas de fechamento", lin_ini, col_ini))
 
-        # Operadores de 2 caracteres.
+        # operadores de 2 caracteres.
         elif fonte[i:i + 2] in OPERADORES_DUPLOS:
             op = fonte[i:i + 2]
             avanca()
             avanca()
             tokens.append(Token(OPERADORES_DUPLOS[op], op, lin_ini, col_ini))
 
-        # Operadores de 1 caractere.
+        # operadores de 1 caractere.
         elif c in OPERADORES_SIMPLES:
             avanca()
             tokens.append(Token(OPERADORES_SIMPLES[c], c, lin_ini, col_ini))
 
-        # Delimitadores.
+        # delimitadores.
         elif c in DELIMITADORES:
             avanca()
             tokens.append(Token(DELIMITADORES[c], c, lin_ini, col_ini))
 
-        # Outros caracteres não pertencem ao alfabeto.
+        # outros caracteres não pertencem ao alfabeto.
         else:
             erros.append(ErroRoca("LÉXICO", f"símbolo desconhecido '{c}'", lin_ini, col_ini))
             avanca()

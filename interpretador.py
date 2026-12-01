@@ -29,7 +29,7 @@ class ErroExecucao(Exception):
 
 class Fazenda:
     def __init__(self):
-        # None representa vazio; [planta, idade] representa um canteiro ocupado.
+        # none representa vazio; [planta, idade] representa um canteiro ocupado.
         self.canteiros = [[None] * TAMANHO for _ in range(TAMANHO)]
         self.linha = 0
         self.coluna = 0
@@ -103,14 +103,14 @@ class Interpretador:
                 f"execução interrompida na linha {no.token.linha}: mais de {LIMITE_PASSOS} passos. "
                 "Possível laço infinito (lembra do Problema da Parada?)")
 
-    # Variáveis.
+    # variáveis.
     def procura_escopo(self, nome):
         for escopo in reversed(self.escopos):
             if nome in escopo:
                 return escopo
         return None
 
-    # Comandos.
+    # comandos.
     def executa(self, no):
         t = no.tipo
         f = self.fazenda
@@ -172,7 +172,7 @@ class Interpretador:
                 self.conta_passo(no)
                 self.executa(no.filhos[1])
 
-    # Expressões.
+    # expressões.
     def avalia(self, no):
         t = no.tipo
         if t in ("numero", "texto", "logico", "direcao", "planta"):
