@@ -1,13 +1,14 @@
-# Roça 🌽 — uma linguagem para programar um drone fazendeiro
+# Roça
 
-Projeto da disciplina **Linguagens Formais e Autômatos** (2026.2), Prof. Luis Fernando Pereira Santos.
+Roça é uma linguagem em português para programar um drone que planta e colhe milho, abóbora e trigo numa fazenda 5x5. O projeto foi feito para a disciplina de Linguagens Formais e Autômatos (2026.2), do Prof. Luis Fernando Pereira Santos.
 
-**Equipe:** Leonardo Dantas, João Victor e Alex Vinícius
+## Equipe
 
-Roça é uma linguagem de programação em português, inspirada no jogo *The Farmer Was Replaced*.
-O programa controla um drone que planta e colhe **milho, abóbora e trigo** numa fazenda 5×5.
+Leonardo Dantas, João Victor e Alex Vinícius.
 
-```
+## Exemplo
+
+```roca
 var passo = 0;
 enquanto (passo < 5) {
     plante(milho);
@@ -18,46 +19,61 @@ enquanto (passo < 5) {
 
 ## Como rodar
 
-Precisa só do **Python 3** (no Windows, marque "Add Python to PATH" na instalação). Não usa nenhuma biblioteca externa.
+É necessário ter o Python 3 instalado. O projeto não usa bibliotecas externas.
 
 ```bash
-python fazenda.py                                   # janela com a fazenda (dá pra editar o código ao vivo)
-python main.py exemplos/01_fileira_milho.roca       # analisa pelo terminal
-python main.py exemplos/01_fileira_milho.roca --tudo   # tokens + pilha + árvore + execução
-python testes.py                                    # roda todos os testes
+python fazenda.py
+python main.py exemplos/01_fileira_milho.roca
+python main.py exemplos/01_fileira_milho.roca --tudo
+python testes.py
 ```
 
-Se `python` não funcionar, tente `python3` (Linux/Mac) ou `py` (Windows).
+`fazenda.py` abre a janela da fazenda. `main.py` analisa um arquivo pelo terminal. A opção `--tudo` mostra os tokens, a pilha, a árvore e a execução. `testes.py` executa os testes do projeto.
 
-## A linguagem
+No Windows, se o comando `python` não funcionar, tente `py`. Em alguns sistemas, o comando pode ser `python3`.
 
-| Comando | Exemplo | O que faz |
-|---|---|---|
-| declaração | `var x = 0;` | cria uma variável |
-| atribuição | `x = x + 1;` | muda o valor |
-| mover | `mova(leste);` | norte, sul, leste ou oeste (1 turno) |
-| plantar | `plante(milho);` | milho, abobora ou trigo (1 turno) |
-| colher | `colha();` | colhe se estiver pronto (1 turno) |
-| esperar | `espere(3);` | passa turnos |
-| saída | `relate(x);` | mostra um valor |
-| sensores | `pronto()` `vazio()` | verdadeiro/falso sobre o canteiro atual |
-| decisão | `se (...) { } senao { }` | |
-| repetição | `enquanto (...) { }` | |
-| comentário | `# texto` | ignorado |
+## Comandos
 
-Tempo para ficar pronto: trigo 2 turnos, milho 3, abóbora 5.
+| Comando | Exemplo | Função |
+| --- | --- | --- |
+| Declaração | `var x = 0;` | Cria uma variável. |
+| Atribuição | `x = x + 1;` | Altera o valor de uma variável. |
+| Mover | `mova(leste);` | Move o drone para norte, sul, leste ou oeste. |
+| Plantar | `plante(milho);` | Planta milho, abóbora ou trigo. |
+| Colher | `colha();` | Colhe a planta quando ela está pronta. |
+| Esperar | `espere(3);` | Faz o tempo passar por uma quantidade de turnos. |
+| Saída | `relate(x);` | Mostra um valor no terminal. |
+| Sensores | `pronto()` e `vazio()` | Verificam o canteiro atual. |
+| Decisão | `se (...) { } senao { }` | Executa um bloco conforme uma condição. |
+| Repetição | `enquanto (...) { }` | Repete um bloco enquanto a condição for verdadeira. |
+| Comentário | `# texto` | Ignorado pelo analisador. |
 
-## Organização do código (quem estuda o quê)
+### Crescimento
 
-| Arquivo | Etapa | Responsável |
-|---|---|---|
-| `lexico.py` | Análise léxica: tokens, expressões regulares, AFD | Leonardo |
-| `pilha.py` | Validação de ( ) e { } com pilha | João Victor |
-| `sintatico.py` | Gramática livre de contexto e árvore sintática | João Victor |
-| `semantico.py` | Tabela de símbolos e verificação de tipos | Alex Vinícius |
-| `testes.py` | Testes esperado × obtido | Alex Vinícius |
-| `interpretador.py` | Extra: executa o programa na fazenda | todos |
-| `fazenda.py` | Extra: janela gráfica (tkinter) | todos |
-| `analisador.py`, `main.py`, `erros.py` | Juntam as etapas | todos |
+| Planta | Tempo para ficar pronta |
+| --- | --- |
+| Trigo | 2 turnos |
+| Milho | 3 turnos |
+| Abóbora | 5 turnos |
 
-Fluxo: `texto → léxico → pilha → sintático → semântico → (execução na fazenda)`
+## Arquivos
+
+| Arquivo | Função |
+| --- | --- |
+| `lexico.py` | Separa o texto em tokens e faz a análise léxica. |
+| `pilha.py` | Verifica os delimitadores usando uma pilha. |
+| `sintatico.py` | Analisa a gramática e monta a árvore sintática. |
+| `semantico.py` | Verifica nomes, escopos e tipos. |
+| `interpretador.py` | Executa o programa na fazenda. |
+| `fazenda.py` | Mostra a janela gráfica da fazenda. |
+| `analisador.py` | Junta as etapas de análise. |
+| `main.py` | Interface de terminal para analisar arquivos. |
+| `erros.py` | Define os erros do projeto. |
+| `testes.py` | Executa os testes. |
+| `exemplos/` | Contém programas de exemplo e casos de erro. |
+
+Fluxo do projeto:
+
+```text
+texto -> léxico -> pilha -> sintático -> semântico -> execução
+```
